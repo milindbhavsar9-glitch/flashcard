@@ -1,0 +1,156 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+  }
+
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer components {
+  .nav-button {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-ink transition hover:border-moss hover:bg-skysoft;
+  }
+
+  .nav-button.active {
+    @apply border-moss bg-moss text-white;
+  }
+
+  .icon-action {
+    @apply inline-flex h-12 w-12 items-center justify-center rounded-lg border border-slate-200 bg-white text-ink transition hover:border-moss hover:bg-skysoft;
+  }
+
+  .primary-button,
+  .secondary-button {
+    @apply min-h-12 rounded-lg px-4 py-3 text-center text-base font-bold transition disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .primary-button {
+    @apply bg-ink text-white hover:bg-moss;
+  }
+
+  .secondary-button {
+    @apply border border-slate-300 bg-white text-ink hover:border-moss hover:bg-skysoft;
+  }
+
+  .small-action {
+    @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-bold text-ink transition hover:border-moss hover:bg-skysoft;
+  }
+
+  .wide-action {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-3 py-3 text-base font-bold text-ink transition hover:border-moss hover:bg-skysoft;
+  }
+
+  .wide-action.danger {
+    @apply border-red-200 text-red-700 hover:border-red-300 hover:bg-red-50;
+  }
+
+  .timer-option,
+  .confidence {
+    @apply min-h-11 rounded-lg border border-slate-300 bg-white px-3 py-2 text-center font-bold transition hover:border-moss hover:bg-skysoft;
+  }
+
+  .timer-option.active,
+  .confidence.active {
+    @apply border-moss bg-moss text-white;
+  }
+
+  .list-item {
+    @apply rounded-lg border border-slate-200 bg-[#fbfcf8] p-4 transition hover:border-moss hover:bg-skysoft;
+  }
+
+  .flashcard {
+    @apply rounded-lg border border-slate-200 bg-[#fbfcf8] p-5 shadow-sm;
+  }
+
+  .text-area {
+    @apply w-full rounded-lg border border-slate-300 p-3 text-base leading-relaxed outline-none transition focus:border-moss focus:ring-2 focus:ring-moss/20;
+  }
+
+  .input-field {
+    @apply mt-1 min-h-11 w-full rounded-lg border border-slate-300 px-3 py-2 text-base font-semibold outline-none transition focus:border-moss focus:ring-2 focus:ring-moss/20;
+  }
+
+  .field-label {
+    @apply text-sm font-bold text-ink;
+  }
+
+  .option-box {
+    @apply flex min-h-12 items-center gap-2 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-bold;
+  }
+
+  .preview-screen {
+    @apply fixed inset-0 z-50 flex min-h-screen flex-col bg-[#14201f] px-4 py-4 text-white sm:px-8;
+  }
+
+  .preview-topbar {
+    @apply flex items-center justify-between gap-3 text-sm font-bold text-slate-200 sm:text-base;
+  }
+
+  .preview-exit {
+    @apply rounded-lg border border-white/30 px-4 py-2 font-bold text-white transition hover:bg-white hover:text-ink;
+  }
+
+  .preview-card {
+    @apply mx-auto flex w-full max-w-5xl flex-1 flex-col justify-center py-10;
+  }
+
+  .preview-controls {
+    @apply mx-auto grid w-full max-w-xl grid-cols-4 gap-2 pb-3;
+  }
+
+  .preview-icon {
+    @apply flex min-h-14 items-center justify-center rounded-lg border border-white/20 bg-white/10 text-white transition hover:bg-white hover:text-ink;
+  }
+
+  .preview-button {
+    @apply min-h-12 rounded-lg bg-white px-5 py-3 text-base font-bold text-ink transition hover:bg-skysoft;
+  }
+
+  .preview-button.secondary {
+    @apply border border-white/30 bg-transparent text-white hover:bg-white hover:text-ink;
+  }
+}
+
+@media print {
+  @page {
+    margin: 16mm;
+  }
+
+  body {
+    background: white;
+    color: #111;
+  }
+
+  h1 {
+    font-size: 24px;
+    margin-bottom: 18px;
+  }
+
+  .print-card {
+    break-inside: avoid;
+    border-bottom: 1px solid #ccc;
+    padding: 12px 0;
+  }
+
+  .print-card h2 {
+    font-size: 16px;
+    margin: 0 0 8px;
+  }
+
+  .print-card p {
+    font-size: 13px;
+    line-height: 1.55;
+    margin: 0;
+  }
+}
